@@ -1,9 +1,9 @@
 Welcome to the virus_assembly wiki!
 
 
-# Instalar los programas necesarios para este tutorial
+# Instalar los programas para este tutorial
 
-SRA Toolkit
+**SRA Toolkit**
 ```
 wget "ftp://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/current/sratoolkit.current-centos_linux64.tar.gz"
 #Unzip the file
@@ -19,7 +19,8 @@ Esta forma toma mas tiempo asi que se recomienda usar `prefetch` primero y luego
 fastq-dump --split-files --readids --skip-technical --gzip --read-filter pass --dumpbase --clip SRR11508492
 fastq-dump2.10.5 --split-e --skip-technical --gzip --read-filter pass --dumpbase --clip ./SRR11508492.sra
 ```
- 
+
+**Java**
 Descargar [java](https://linuxize.com/post/install-java-on-ubuntu-18-04/) en Ubuntu
 ```
 sudo apt update #quizas no es necesario
@@ -27,7 +28,7 @@ sudo apt install default-jdk
 #Verify the installation
 java --version
 ```
-Samtools
+**Samtools**
 http://www.htslib.org/download/
 http://quinlanlab.org/tutorials/samtools/samtools.html
 ```
@@ -37,7 +38,7 @@ make install
 ```
 `prefix=` instala el programa en un directorio local 
 
-SPAdes
+**SPAdes**
 ```
 wget http://cab.spbu.ru/files/release3.14.1/SPAdes-3.14.1.tar.gz
 tar -xzf SPAdes-3.14.1.tar.gz
