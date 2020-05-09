@@ -1,6 +1,5 @@
 Welcome to the virus_assembly wiki!
 
-
 # Instalar los programas para este tutorial
 
 **SRA Toolkit**
@@ -13,7 +12,8 @@ tar -xzf sratoolkit.current-centos_linux64.tar.gz
 #Test download
 ./fastq-dump -X 5 -Z SRR390728
 ```
-Obtener los arvhivos fastq utilizando `fastq-dump`. Use infomracion de esta [pagina](https://edwards.sdsu.edu/research/fastq-dump/).
+Obtener los arvhivos fastq utilizando `fastq-dump`.
+Use infomracion de esta [pagina](https://edwards.sdsu.edu/research/fastq-dump/).
 Esta forma toma mas tiempo asi que se recomienda usar `prefetch` primero y luego `fasterq-dump`
 ```
 fastq-dump --split-files --readids --skip-technical --gzip --read-filter pass --dumpbase --clip SRR11508492
