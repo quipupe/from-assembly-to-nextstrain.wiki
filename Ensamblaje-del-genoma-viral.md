@@ -128,3 +128,9 @@ python3.6 spades.py --12 ../../SRR11508492/reference/paired.fq -s ../../SRR11508
 #Version mejorada
 python3.6 ../SPAdes-3.14.1/bin/spades.py --only-assembler --careful --12 ./SRR11508492/mejorado/paired.fq -s ./SRR11508492/mejorado/single.fq -o ./assembly4 -t 8
 ```
+
+Usando MEGAHIT para ensamblar el genoma a partir de los reads mapeados
+```
+python3.6 ~/MEGAHIT-1.2.9-Linux-x86_64-static/bin/megahit --12 ./SRR11508492/mejorado/paired.fq -r ./SRR11508492/mejorado/single.fq -o ./assembly6 -t 8
+```
+
