@@ -124,4 +124,7 @@ Usa SPAdes para ensamblar el genoma
 Necesitaras los archivos paired y unpaired
 ```
 python3.6 spades.py --12 ../../SRR11508492/reference/paired.fq -s ../../SRR11508492/reference/single.fq -o ../../assembly -t 8
+
+#Version mejorada
+python3.6 ../SPAdes-3.14.1/bin/spades.py --only-assembler --careful --12 ./SRR11508492/mejorado/paired.fq -s ./SRR11508492/mejorado/single.fq -o ./assembly4 -t 8
 ```
