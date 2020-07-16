@@ -57,7 +57,7 @@ El archivo sh llama al archivo perl que modificamos anteriormente.
 La carpeta con el genoma de referencia es embl
 El nombre de mi archivo es denovo.fasta
 El nombre del análisis será 03
-El tipo de análisis es Strain, para cepas muy cercanas
+El tipo de análisis es Strain, para cepas muy cercanas, pero creo que se podría usar Assembly, ver al final.
 
 ../start.ratt.sh ../embl/ denovo.fasta 03 Strain  
 ``` 
@@ -95,3 +95,26 @@ Genoma de referencia del virus
 Genbank https://www.ncbi.nlm.nih.gov/nuccore/MN908947.3
 
 RefSeq https://www.ncbi.nlm.nih.gov/nuccore/1798174254
+
+### Parámetros de RATT
+```
+Directory name with 
+  embl-annotation files  - This directory contains all the embl files that should be transfered to the query.
+  Query.fasta            - A multifasta file to, which the annotation will be mapped.
+  ResultName             - The prefix you wish to give to each result file.
+  Transfer type          - Following parameters can be used (see below for the different used sets)
+       (i)   Assembly:             Transfer between different assemblies. 
+       (ii)  Assembly.Repetitive:  As before, but the genome is extremely repetitive. 
+                   This should be run, only if the parameter Assembly doesn't return good results (misses too many annotation tags).  
+       (iii) Strain:              Transfer between strains. Similarity is between 95-99%.
+       (iv)  Strain.Repetitive:   As before, but the genome is extremely repetitive. 
+                   This should be run, only if the parameter Strain doesn't return good results (misses too many annotation tags).
+       (v)   Species:              Transfer between species. Similarity is between 50-94%.
+       (vi)  Species.Repetitive:   As before, but the genome is extremely repetitive. 
+                   This should be run, only if the parameter Species doesn't return good results (misses too many annotation tags).
+       (vii) Multiple:             When many annotated strains are used as a reference, and you assume the newly sequenced genome has many insertions
+                   compared to the strains in the query (reference?). This parameter will use the best regions of each reference strain to transfer tags.    
+       (viii)Free:                 The user sets all parameter individually.
+```
+
+![image](https://user-images.githubusercontent.com/65085733/87618196-df52b400-c6de-11ea-91cf-966985141b14.png)
