@@ -186,4 +186,5 @@ Ojo que el formato de salida es ``.fa`` y esto debe ser cambiado en el script qu
 
 Crea una nueva carpeta ``mkdir final`` y luego transfiere los archivos anotados a esa carpeta ``cp 0*/*.final.embl final/`` los archivos tienen este nombre ``001.hCoV_19_Peru_010_2020_EPI_ISL_415787_2020_03_10.final.embl`` 
 
-
+Las anotaciones se muestran en Geneious
+![image](https://user-images.githubusercontent.com/65085733/87698596-5036b200-c759-11ea-980e-cbbc89df52e9.png)
