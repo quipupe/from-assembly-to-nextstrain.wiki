@@ -173,7 +173,7 @@ Buscará los nombres 001 y 002 en la lista, luego entrará a la carpeta 001_ant 
 for i in $(cat lista.txt);do cd "$i"_ant; ../../../ratt-code/start.ratt.sh ../../../ratt-code/embl/ $i "$i" Assembly; cd ../; done
 ```
 
-## OPCIONAL 2: Anotando multi-fastas en RATT
+## OPCIONAL 2: Anotando multi-fastas con RATT
 Tener las secuencias por cada genoma puede ser sencillo al principio pero luego tendremos multi-fastas. Para ello lo mejor es usar *faSplit* 
 http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/faSplit
 
@@ -184,6 +184,6 @@ Ejecutar, por nombre, nombre del multi-fasta, número de archivos en este caso g
 ```
 Ojo que el formato de salida es ``.fa`` y esto debe ser cambiado en el script que modifica los nombres 
 
-Crea una nueva carpeta ``mkdir final`` y luego transfiere los archivos anotados a esa carpeta ``cp 00*/*.final.embl final/`` los archivos tienen este nombre ``001.hCoV_19_Peru_010_2020_EPI_ISL_415787_2020_03_10.final.embl`` 
+Crea una nueva carpeta ``mkdir final`` y luego transfiere los archivos anotados a esa carpeta ``cp 0*/*.final.embl final/`` los archivos tienen este nombre ``001.hCoV_19_Peru_010_2020_EPI_ISL_415787_2020_03_10.final.embl`` 
 
 
