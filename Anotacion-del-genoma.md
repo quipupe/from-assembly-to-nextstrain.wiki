@@ -184,3 +184,6 @@ Ejecutar, por nombre, nombre del multi-fasta, número de archivos en este caso g
 ```
 Ojo que el formato de salida es ``.fa`` y esto debe ser cambiado en el script que modifica los nombres 
 
+Crea una nueva carpeta ``mkdir final`` y luego transfiere los archivos anotados a esa carpeta ``cp 00*/*.final.embl final/`` los archivos tienen este nombre ``001.hCoV_19_Peru_010_2020_EPI_ISL_415787_2020_03_10.final.embl`` 
+
+
