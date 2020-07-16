@@ -133,7 +133,13 @@ Directory name with
 En mi caso tengo dos archivos 001.blabla.fasta y 002.blabla.fasta
 Les estoy quitando la extensión ``fasta`` y el resultado será 001 y 002
 ```
-#!/bin/bash                                                                                                                                              a=1                                                                                                                                                      for i in *.fasta; do                                                                                                                                       new=$(printf "%03d" "$a")                                                                                                                                mv -i -- "$i" "$new"                                                                                                                                     let a=a+1                                                                                                                                              done  
+#!/bin/bash
+a=1
+for i in *.fasta; do
+new=$(printf "%03d"  "$a")  
+mv -i -- "$i" "$new"
+let a=a+1
+done 
 ```
 
 Crear una carpeta ``annotation`` y copia estos archivos ahí. Crea en la carpeta anterior a ``annotation`` una lista con los nombres de los archivos, en mi caso la lista sería
