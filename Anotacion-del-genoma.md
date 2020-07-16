@@ -172,3 +172,15 @@ Buscará los nombres 001 y 002 en la lista, luego entrará a la carpeta 001_ant 
 
 for i in $(cat lista.txt);do cd "$i"_ant; ../../../ratt-code/start.ratt.sh ../../../ratt-code/embl/ $i "$i" Assembly; cd ../; done
 ```
+
+## OPCIONAL 2: Anotando multi-fastas en RATT
+Tener las secuencias por cada genoma puede ser sencillo al principio pero luego tendremos multi-fastas. Para ello lo mejor es usar *faSplit* 
+http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/faSplit
+
+El programa funciona de la siguiente manera
+```
+Ejecutar, por nombre, nombre del multi-fasta, número de archivos en este caso grupos de a 1 o sea cada secuencia individualmente
+./faSplit byname gisaid_hcov-19_2020_07_16_02.fasta 1
+```
+
+
