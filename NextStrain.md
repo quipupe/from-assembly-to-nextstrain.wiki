@@ -98,6 +98,11 @@ augur traits \
   --output results/traits.json \
   --columns region country \
   --confidence
+
+OUTPUT
+augur traits is using TreeTime version 0.7.6
+Assigned discrete traits to 33 out of 33 taxa.       
+                                                                                                                                                                                                                                                                                   NOTE: previous versions (<0.7.0) of this command made a 'short-branch                                                                                               length assumption. TreeTime now optimizes the overall rate numerically                                                                                              and thus allows for long branches along which multiple changes                                                                                                      accumulated. This is expected to affect estimates of the overall rate                                                                                               while leaving the relative rates mostly unchanged.                                                                                                                  Assigned discrete traits to 33 out of 33 taxa.                                                                                                                                                                                                                                                                                          NOTE: previous versions (<0.7.0) of this command made a 'short-branch                                                                                               length assumption. TreeTime now optimizes the overall rate numerically                                                                                              and thus allows for long branches along which multiple changes                                                                                                      accumulated. This is expected to affect estimates of the overall rate                                                                                               while leaving the relative rates mostly unchanged.                                                                                                                                                                                                                                                                                      Inferred ancestral states of discrete character using TreeTime:                                                                                                             Sagulenko et al. TreeTime: Maximum-likelihood phylodynamic analysis                                                                                                 Virus Evolution, vol 4, https://academic.oup.com/ve/article/4/1/vex042/4794731                                                                                                                                                                                                                                                  results written to results/traits.json 
 ```
 
 ### Reconstruir secuencias ancestrales
@@ -105,21 +110,12 @@ augur traits \
 augur ancestral \
   --tree results/tree.nwk \
   --alignment results/aligned.fasta \
-  --output results/nt_muts.json \
+  --output-node-data results/nt_muts.json \
   --inference joint
-```
 
-Output
-```
-augur traits is using TreeTime version 0.7.6
-Assigned discrete traits to 33 out of 33 taxa.       
-                                                                                                                                                                                                                                                                                   NOTE: previous versions (<0.7.0) of this command made a 'short-branch                                                                                               length assumption. TreeTime now optimizes the overall rate numerically                                                                                              and thus allows for long branches along which multiple changes                                                                                                      accumulated. This is expected to affect estimates of the overall rate                                                                                               while leaving the relative rates mostly unchanged.                                                                                                                  Assigned discrete traits to 33 out of 33 taxa.                                                                                                                                                                                                                                                                                          NOTE: previous versions (<0.7.0) of this command made a 'short-branch                                                                                               length assumption. TreeTime now optimizes the overall rate numerically                                                                                              and thus allows for long branches along which multiple changes                                                                                                      accumulated. This is expected to affect estimates of the overall rate                                                                                               while leaving the relative rates mostly unchanged.                                                                                                                                                                                                                                                                                      Inferred ancestral states of discrete character using TreeTime:                                                                                                             Sagulenko et al. TreeTime: Maximum-likelihood phylodynamic analysis                                                                                                 Virus Evolution, vol 4, https://academic.oup.com/ve/article/4/1/vex042/4794731                                                                                                                                                                                                                                                  results written to results/traits.json 
-```
-
-
-```
+OUTPUT
 augur ancestral is using TreeTime version 0.7.6
-                                                                                                              /home/pipo/.local/lib/python3.8/site-packages/treetime/aa_models.py:88: VisibleDeprecationWarning: Creating an ndarray from ragged nested 
+/home/pipo/.local/lib/python3.8/site-packages/treetime/aa_models.py:88: VisibleDeprecationWarning: Creating an ndarray from ragged nested 
 sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you 
 must specify 'dtype=object' when creating the ndarray                                                                                                                                                              
 _BLOSUM45 = np.array([                                                                                                                                                                                                                                                                                                                
@@ -127,4 +123,17 @@ Inferred ancestral sequence states using TreeTime:
 Sagulenko et al. TreeTime: Maximum-likelihood phylodynamic analysis                                                                                                 
 Virus Evolution, vol 4, https://academic.oup.com/ve/article/4/1/vex042/4794731                                                                                                                                                                                                                                                  
 ancestral mutations written to results/nt_muts.json
+```
+
+### Traducir mutaciones en amino acidos
+```
+augur translate \
+  --tree results/tree.nwk \
+  --ancestral-sequences results/nt_muts.json \
+  --reference-sequence config/zika_outgroup.gb \
+  --output results/aa_muts.json
+OUTPUT
+>   --output results/aa_muts.json  
+Read in 13 features from reference sequence file                                                                                                                    amino acid mutations written to results/aa_muts.json 
+
 ```
