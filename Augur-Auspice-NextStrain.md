@@ -58,3 +58,34 @@ el comando a correr para verificar si funciona es
 auspice.js --help
 auspice.js --v
 ```
+
+## Tutorial Zika
+https://nextstrain.org/docs/tutorials/zika
+git clone https://github.com/nextstrain/zika-tutorial.git
+
+Revisar el formato de metadata y de las secuencias
+https://github.com/nextstrain/zika-tutorial/tree/master/data
+
+Se crea una carpeta al mismo nivel que la data
+``mkdir -p results/``
+
+y se usa augur para filtrar
+```
+augur filter \
+  --sequences data/sequences.fasta \
+  --metadata data/metadata.tsv \
+  --exclude config/dropped_strains.txt \
+  --output results/filtered.fasta \
+  --group-by country year month \
+  --sequences-per-group 20 \
+  --min-date 2012
+```
+
+Estos son mis resultados. Eran 34 secuencias ``grep -c ">" data/sequences.fasta``
+```
+1 sequences were dropped during filtering
+1 of these were dropped because they were in config/dropped_strains.txt                                                                                             
+0 of these were dropped because of their date (or lack of date)                                                                                                     
+0 of these were dropped because of subsampling criteria                                                                                                     
+33 sequences have been written out to results/filtered.fasta 
+```
