@@ -182,5 +182,5 @@ El programa funciona de la siguiente manera
 Ejecutar, por nombre, nombre del multi-fasta, número de archivos en este caso grupos de a 1 o sea cada secuencia individualmente
 ./faSplit byname gisaid_hcov-19_2020_07_16_02.fasta 1
 ```
-
+Ojo que el formato de salida es ``.fa`` y esto debe ser cambiado en el script que modifica los nombres 
 
