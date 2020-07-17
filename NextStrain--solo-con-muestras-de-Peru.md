@@ -225,6 +225,22 @@ Es mejor usar como genoma de referencia https://www.ncbi.nlm.nih.gov/nuccore/MN9
 
 
 ### Auspice o como ser vería en NextStrain
+Arbol con escala en días
 ![image](https://user-images.githubusercontent.com/65085733/87798679-eaf2c780-c811-11ea-883f-9b80bb9e3a97.png)
+
+También es importante ver el árbol pero con escala en distancia genética (divergence). Por ejemplo los casos 01-2, 002, 003, 004, 009, 013 son la misma secuencia. Esos casos son del vuelo de LAN, apuesto un pasaje a Iquitos!
+![image](https://user-images.githubusercontent.com/65085733/87798961-3dcc7f00-c812-11ea-9257-cae751d8fdd6.png)
+
+El mapa muestra como se relacionan estas secuencias, se puede dar play y ver como ha ido avanzando la epidemia. Debemos hacer un GIF de esto.
+![image](https://user-images.githubusercontent.com/65085733/87799185-8d12af80-c812-11ea-9f96-7c414549ac14.png)
+
+Las variantes genéticas se mapean sobre el genoma de referencia
+![image](https://user-images.githubusercontent.com/65085733/87799372-bc292100-c812-11ea-8fcc-c0e8c1177152.png)
+
+Finalmente, se pueden establecer filtros, esto depende de la metadata. Ver el archivo .json en la carpeta compartida
+
+https://drive.google.com/drive/folders/18dwnAxU-wncQJj1rGQCkdHAmLj0WeD9Q?usp=sharing
+
+
 
 
