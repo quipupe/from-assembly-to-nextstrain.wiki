@@ -137,3 +137,18 @@ OUTPUT
 Read in 13 features from reference sequence file                                                                                                                    amino acid mutations written to results/aa_muts.json 
 
 ```
+### Exportando el archivo en formato json
+
+```
+Validating schema of 'results/aa_muts.json'...
+Validating config file config/auspice_config.json against the JSON schema                                                                                           Validating schema of 'config/auspice_config.json'...                                                                                                                Validating produced JSON                                                                                                                                            Validating schema of 'auspice/zika.json'...                                                                                                                         Validating that the JSON is internally consistent...                                                                                                                Validation of 'auspice/zika.json' succeeded.
+```
+
+### Ver los resultados
+```
+El analisis anterior crea una carpeta llamada auspice
+auspice.js view --datasetDir auspice/
+```
+
+Los resultados se observan aqui localmente
+http://localhost:4000
