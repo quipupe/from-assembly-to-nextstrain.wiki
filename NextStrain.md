@@ -1,6 +1,6 @@
 ## Tutorial Zika
 https://nextstrain.org/docs/tutorials/zika
-git clone https://github.com/nextstrain/zika-tutorial.git
+``git clone https://github.com/nextstrain/zika-tutorial.git``
 
 Revisar el formato de metadata y de las secuencias
 https://github.com/nextstrain/zika-tutorial/tree/master/data
