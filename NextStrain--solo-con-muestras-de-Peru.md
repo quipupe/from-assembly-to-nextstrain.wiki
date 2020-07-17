@@ -242,6 +242,8 @@ Finalmente, se pueden establecer filtros, esto depende de la metadata. Ver el ar
 
 https://drive.google.com/drive/folders/18dwnAxU-wncQJj1rGQCkdHAmLj0WeD9Q?usp=sharing
 
+https://youtu.be/BqhgdytQdlQ
 
+[![Video](http://img.youtube.com/vi/BqhgdytQdlQ/0.jpg)](http://www.youtube.com/watch?v=BqhgdytQdlQ)
 
 
