@@ -137,7 +137,19 @@ Read in 13 features from reference sequence file
 amino acid mutations written to results/aa_muts.json 
 ```
 ### Exportando el archivo en formato json
-
+```
+augur export v2 \
+  --tree results/tree.nwk \
+  --metadata data/metadata.tsv \
+  --node-data results/branch_lengths.json \
+              results/traits.json \
+              results/nt_muts.json \
+              results/aa_muts.json \
+  --colors config/colors.tsv \
+  --lat-longs config/lat_longs.tsv \
+  --auspice-config config/auspice_config.json \
+  --output auspice/zika.json
+```
 ```
 Validating schema of 'results/aa_muts.json'...
 Validating config file config/auspice_config.json against the JSON schema                                                                                           
