@@ -221,4 +221,10 @@ http://localhost:4000/coronavirus
 
 ### Otros datos
 Tuve que eliminar la etiqueta "/locus_tag" del archivo .gb ``/locus_tag="\w+"`` porque no nombraba bien los genes.
-Creo que es mejor usar como genoma de referencia https://www.ncbi.nlm.nih.gov/nuccore/MN908947 la secuencia de GenBank y no la de RefSeq
+Es mejor usar como genoma de referencia https://www.ncbi.nlm.nih.gov/nuccore/MN908947 la secuencia de GenBank y no la de RefSeq
+
+
+### Auspice o como ser vería en NextStrain
+![image](https://user-images.githubusercontent.com/65085733/87798679-eaf2c780-c811-11ea-883f-9b80bb9e3a97.png)
+
+
