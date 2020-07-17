@@ -238,7 +238,7 @@ Las variantes genéticas se mapean sobre el genoma de referencia
 ![image](https://user-images.githubusercontent.com/65085733/87799372-bc292100-c812-11ea-8fcc-c0e8c1177152.png)
 
 Finalmente, se pueden establecer filtros, esto depende de la metadata. Ver el archivo .json en la carpeta compartida
-![image](https://user-images.githubusercontent.com/65085733/87801097-d663fe80-c814-11ea-8fc1-ec988222a9a8.png){:height="700px" width="400px"}
+![image](https://user-images.githubusercontent.com/65085733/87801097-d663fe80-c814-11ea-8fc1-ec988222a9a8.png?v=100s=100)
 
 https://drive.google.com/drive/folders/18dwnAxU-wncQJj1rGQCkdHAmLj0WeD9Q?usp=sharing
 
