@@ -131,7 +131,16 @@ augur traits \
   --output results/traits.json \
   --columns city
 
-augur traits is using TreeTime version 0.7.6                                                                                                                       Assigned discrete traits to 34 out of 34 taxa.                                                                                                                                                                                                                                                                                        NOTE: previous versions (<0.7.0) of this command made a 'short-branch                                                                                              length assumption. TreeTime now optimizes the overall rate numerically                                                                                             and thus allows for long branches along which multiple changes                                                                                                     accumulated. This is expected to affect estimates of the overall rate                                                                                              while leaving the relative rates mostly unchanged.                                                                                                                                                                                                                                                                                    Inferred ancestral states of discrete character using TreeTime:                                                                                                            Sagulenko et al. TreeTime: Maximum-likelihood phylodynamic analysis                                                                                                Virus Evolution, vol 4, https://academic.oup.com/ve/article/4/1/vex042/4794731                                                                                                                                                                                                                                                results written to results/traits.json
+augur traits is using TreeTime version 0.7.6
+Assigned discrete traits to 34 out of 34 taxa. 
+NOTE: previous versions (<0.7.0) of this command made a 'short-branch
+length assumption. TreeTime now optimizes the overall rate numerically
+and thus allows for long branches along which multiple changes
+accumulated. This is expected to affect estimates of the overall rate
+while leaving the relative rates mostly unchanged.                                                                                                                                                                                                                                                                                    Inferred ancestral states of discrete character using TreeTime:
+Sagulenko et al. TreeTime: Maximum-likelihood phylodynamic analysis
+Virus Evolution, vol 4, https://academic.oup.com/ve/article/4/1/vex042/4794731
+results written to results/traits.json
 ```
 
 ### Reconstruir secuencias ancestrales
@@ -170,7 +179,8 @@ augur export v2 \
   --auspice-config config/auspice_config.json \
   --output auspice/coronavirus.json
 
-Validating schema of 'results/aa_muts.json'...                                                                                                                     Validating config file config/auspice_config.json against the JSON schema                                                                                          Validating schema of 'config/auspice_config.json'...                                                                                                               WARNING: These values for trait city were not specified in your provided color scale: lima, arequipa, huanuco, ica. Auspice will create colors for them.                                                                                                                                                                              Validating produced JSON                                                                                                                                           Validating schema of 'auspice/coronavirus.json'...                                                                                                                 Validating that the JSON is internally consistent...                                                                                                               Validation of 'auspice/coronavirus.json' succeeded. 
+Validating schema of 'results/aa_muts.json'...                                                                                                                     Validating config file config/auspice_config.json against the JSON schema                                                                                          Validating schema of 'config/auspice_config.json'...                                                                                                               WARNING: These values for trait city were not specified in your provided color scale: lima, arequipa, huanuco, ica. Auspice will create colors for them.                                                                                                                                                                              Validating produced JSON                                                                                                                                           Validating schema of 'auspice/coronavirus.json'...                                                                                                                 Validating that the JSON is internally consistent...
+Validation of 'auspice/coronavirus.json' succeeded. 
 
 Para resolver le prolema de los colores chequear colors.tsv y darle el formato correcto con tabs
 city    lima    #56B4E9
@@ -198,5 +208,5 @@ http://localhost:4000/coronavirus
 
 
 ### Otros datos
-Tuve que eliminar la etiqueta "/locus_tag" del archivo .gb ``/locus_tag="\w+"`` porque no nombraba bien los genes
+Tuve que eliminar la etiqueta "/locus_tag" del archivo .gb ``/locus_tag="\w+"`` porque no nombraba bien los genes.
 Creo que es mejor usar como genoma de referencia https://www.ncbi.nlm.nih.gov/nuccore/MN908947 la secuencia de GenBank y no la de RefSeq
