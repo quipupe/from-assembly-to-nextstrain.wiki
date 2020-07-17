@@ -153,7 +153,8 @@ augur translate \
   --reference-sequence config/coronavirus.gb \
   --output results/aa_muts.json
 
-Read in 12 features from reference sequence file                                                                                                                   amino acid mutations written to results/aa_muts.json
+Read in 12 features from reference sequence file
+amino acid mutations written to results/aa_muts.json
 ```
 ### Exportar con Augur
 ```
@@ -172,9 +173,19 @@ augur export v2 \
 Validating schema of 'results/aa_muts.json'...                                                                                                                     Validating config file config/auspice_config.json against the JSON schema                                                                                          Validating schema of 'config/auspice_config.json'...                                                                                                               WARNING: These values for trait city were not specified in your provided color scale: lima, arequipa, huanuco, ica. Auspice will create colors for them.                                                                                                                                                                              Validating produced JSON                                                                                                                                           Validating schema of 'auspice/coronavirus.json'...                                                                                                                 Validating that the JSON is internally consistent...                                                                                                               Validation of 'auspice/coronavirus.json' succeeded. 
 
 Para resolver le prolema de los colores chequear colors.tsv y darle el formato correcto con tabs
-city    lima    #56B4E9                                                                                                                                            city    huanuco #E69F00                                                                                                                                            city    ica     #CC79A7                                                                                                                                            city    arequipa        #E68234                                                                                                                                    city    lambayeque      #E1512A
+city    lima    #56B4E9
+city    huanuco #E69F00
+city    ica     #CC79A7
+city    arequipa        #E68234
+city    lambayeque      #E1512A
 
-Validating schema of 'results/aa_muts.json'...                                                                                                                     Validating config file config/auspice_config.json against the JSON schema                                                                                          Validating schema of 'config/auspice_config.json'...                                                                                                               Validating produced JSON                                                                                                                                           Validating schema of 'auspice/coronavirus.json'...                                                                                                                 Validating that the JSON is internally consistent...                                                                                                               Validation of 'auspice/coronavirus.json' succeeded.
+Validating schema of 'results/aa_muts.json'...
+Validating config file config/auspice_config.json against the JSON schema
+Validating schema of 'config/auspice_config.json'...
+Validating produced JSON 
+Validating schema of 'auspice/coronavirus.json'...
+Validating that the JSON is internally consistent... 
+Validation of 'auspice/coronavirus.json' succeeded.
 ```
 
 ### Observar en Ausipice
@@ -184,3 +195,8 @@ auspice.js view --datasetDir auspice/
 luego entrar a internet a esta dirección
 http://localhost:4000/coronavirus
 ```
+
+
+### Otros datos
+Tuve que eliminar la etiqueta "/locus_tag" del archivo .gb ``/locus_tag="\w+"`` porque no nombraba bien los genes
+Creo que es mejor usar como genoma de referencia https://www.ncbi.nlm.nih.gov/nuccore/MN908947 la secuencia de GenBank y no la de RefSeq
