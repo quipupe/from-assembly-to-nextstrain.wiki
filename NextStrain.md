@@ -133,15 +133,19 @@ augur translate \
   --reference-sequence config/zika_outgroup.gb \
   --output results/aa_muts.json
 OUTPUT
->   --output results/aa_muts.json  
-Read in 13 features from reference sequence file                                                                                                                    amino acid mutations written to results/aa_muts.json 
-
+Read in 13 features from reference sequence file                                                                                                                    
+amino acid mutations written to results/aa_muts.json 
 ```
 ### Exportando el archivo en formato json
 
 ```
 Validating schema of 'results/aa_muts.json'...
-Validating config file config/auspice_config.json against the JSON schema                                                                                           Validating schema of 'config/auspice_config.json'...                                                                                                                Validating produced JSON                                                                                                                                            Validating schema of 'auspice/zika.json'...                                                                                                                         Validating that the JSON is internally consistent...                                                                                                                Validation of 'auspice/zika.json' succeeded.
+Validating config file config/auspice_config.json against the JSON schema                                                                                           
+Validating schema of 'config/auspice_config.json'...                                                                                                                
+Validating produced JSON                                                                                                                                            
+Validating schema of 'auspice/zika.json'...                                                                                                                         
+Validating that the JSON is internally consistent...                                                                                                                
+Validation of 'auspice/zika.json' succeeded.
 ```
 
 ### Ver los resultados
