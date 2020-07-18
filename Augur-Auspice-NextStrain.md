@@ -52,6 +52,9 @@ https://nextstrain.github.io/auspice/introduction/install#installing-from-source
 ```
 sudo apt install npm
 npm install auspice
+#si no funciona usar npm install auspice
+#si aun asi no funciona intentar curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash - y luego sudo apt-get install -y nodejs
+#Igual me dio errores en una de mi compu pero el programa instaló, creo que lo mejor es hacerlo todo via conda
 luego poner esta carpeta en el PATH
 
 el comando a correr para verificar si funciona es
