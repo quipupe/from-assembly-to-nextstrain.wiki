@@ -55,7 +55,9 @@ augur align \
   --sequences results/filtered.fasta \
   --reference-sequence config/coronavirus.gb \
   --output results/aligned.fasta \
-  --fill-gaps 
+  --fill-gaps\
+  --nthreads 6\
+#Este úitmo comando controla los procesadores 
 
 using mafft to align via:
 mafft --reorder --anysymbol --nomemsave --adjustdirection --thread 1 results/aligned.fasta.to_align.fasta 1> results/aligned.fasta 2>
