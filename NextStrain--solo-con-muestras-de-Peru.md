@@ -57,7 +57,7 @@ augur align \
   --output results/aligned.fasta \
   --fill-gaps\
   --nthreads 6\
-#Este úitmo comando controla los procesadores 
+#Este último comando controla los procesadores, solo está activo para ciertos comandos.
 
 using mafft to align via:
 mafft --reorder --anysymbol --nomemsave --adjustdirection --thread 1 results/aligned.fasta.to_align.fasta 1> results/aligned.fasta 2>
@@ -70,7 +70,8 @@ No gaps in alignment to trim (with respect to the reference, NC_045512.2)
 ```
 augur tree \
   --alignment results/aligned.fasta \
-  --output results/tree_raw.nwk
+  --output results/tree_raw.nwk \
+  ----nthreads 6\
 
 Building a tree via:
 iqtree -ninit 2 -n 2 -me 0.05 -nt 1 -s results/aligned-delim.fasta -m GTR  > results/aligned-delim.iqtree.log 
@@ -196,7 +197,7 @@ WARNING: These values for trait city were not specified in your provided color s
 Validating produced JSON                                                                                                                                           Validating schema of 'auspice/coronavirus.json'...                                                                                                                 Validating that the JSON is internally consistent...
 Validation of 'auspice/coronavirus.json' succeeded. 
 
-Para resolver le prolema de los colores chequear colors.tsv y darle el formato correcto con tabs
+Para resolver el problema de los colores chequear colors.tsv y darle el formato correcto con tabs
 city    lima    #56B4E9
 city    huanuco #E69F00
 city    ica     #CC79A7
