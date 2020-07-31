@@ -46,3 +46,11 @@ cd SPAdes-3.14.1
 #sudo apt install cmake en WSL
 spades.py --pe1-1 ../share/spades/test_dataset/ecoli_1K_1.fq.gz --pe1-2 ../share/spades/ test_dataset/ecoli_1K_2.fq.gz -o spades_test
 ```
+
+**BWA**
+```
+git clone https://github.com/lh3/bwa.git                                                                                                                           cd bwa; make 
+
+o descargarlo desde 
+http://bio-bwa.sourceforge.net/ y descomprimirlo
+```
