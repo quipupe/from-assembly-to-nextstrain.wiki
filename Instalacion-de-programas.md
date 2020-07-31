@@ -13,8 +13,8 @@ tar -xzf sratoolkit.current-centos_linux64.tar.gz
 ./fastq-dump -X 5 -Z SRR390728
 ```
 Obtener los arvhivos fastq utilizando `fastq-dump`.
-Use infomracion de esta [pagina](https://edwards.sdsu.edu/research/fastq-dump/).
-Esta forma toma mas tiempo asi que se recomienda usar `prefetch` primero y luego `fasterq-dump`
+Use información de esta [pagina](https://edwards.sdsu.edu/research/fastq-dump/).
+Esta forma toma mas tiempo así que se recomienda usar `prefetch` primero y luego `fasterq-dump`
 ```
 fastq-dump --split-files --readids --skip-technical --gzip --read-filter pass --dumpbase --clip SRR11508492
 fastq-dump2.10.5 --split-e --skip-technical --gzip --read-filter pass --dumpbase --clip ./SRR11508492.sra
@@ -55,3 +55,4 @@ cd bwa; make
 o descargarlo desde 
 http://bio-bwa.sourceforge.net/ y descomprimirlo
 ```
+En general, los programas estarán en una carpeta para saber dónde están los ejecutables, escribir 'pwd' esa dirección, por ejemplo para mí normalmente es '/home/pipo/carpeta_del_programa' debe ser copiada luego abrir el archivo **bashrc** usando '~/.bashrc' y al final del archivo colocar este código 'export PATH=$PATH:/home/quipu/bwa-0.7.17' que le dice a Linux donde está (PATH) la carpeta desde donde se ejecutará el programa. Cada vez que se instale un programa nuevo se debería agregarlo al PATH. Finalmente para que pueda ser usado desde cualquier lugar, se ejecuta 'source ~/.bashrc' 
