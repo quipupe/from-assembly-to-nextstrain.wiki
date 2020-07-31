@@ -1,4 +1,4 @@
-Descargar el genoma SRR11508492, que fue el primer secuenciado por el Instituto Nacional de Salud del Peru
+Descargar el genoma SRR11508492, que fue el primer secuenciado por el Instituto Nacional de Salud del Perú
 [SRR11508492](https://trace.ncbi.nlm.nih.gov/Traces/sra/?run=SRR11508492).
 
 ```
@@ -13,7 +13,7 @@ Enlace del archivo con los programas compilados para el sistema Ubuntu
 
 El archivo se descarga como **SRR11508492.sra**
 
-fasterq-dump separa los archivos en *.1* y *.2*
+`fasterq-dump` separa los archivos en *.1* y *.2*
 
 Modifica el nombre del archivo con el comando  `mv` y luego comprime ambos archivos usando `gzip`
 
@@ -30,7 +30,7 @@ Utiliza FastQC para revisar la calidad de las secuencias
 fastqc SRR11508492_1.fastq.gz
 fastqc SRR11508492_2.fastq.gz
  ```
-Luego, usa Trimmomatic para hacer el *trimming* o cortar las secuencias segun parametros de calidad
+Luego, usa Trimmomatic para hacer el *trimming* o cortar las secuencias según parámetros de calidad
 
 PE: Paired-end reads
 
@@ -40,7 +40,7 @@ LEADING y TRAILING cortan las secuencias en los extremos hasta que encuentren se
 
 SLIDINGWINDOW utiliza una ventana de 4 bases para calcular si dentro de ellas la calidad promedio es 20, si es menor se corta la secuencia
 
-MINLEN es el tamano minimo de las secuencias
+MINLEN es el tamaño mínimo de las secuencias
 
 ```
 java -jar -Xms8g ~/Trimmomatic-0.39/trimmomatic-0.39.jar PE -threads 7 SRR11508492_1.fastq.gz SRR11508492_2.fastq.gz out_forward_PE.fq.gz out_forward_unPE.fq.gz out_reverse_PE.fq.gz out_reverse_unPE.fq.gz ILLUMINACLIP:NexteraPE-PE.fa:2:30:10:2:keepBothReads LEADING:20 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:30  
@@ -64,13 +64,32 @@ Vuelve a hacer `fastqc` en los archivos *trimmeados*
 fastqc out_forward_PE.fq.gz
 ```
 
+## BWA
+http://bio-bwa.sourceforge.net/bwa.shtml
+```
+#Crea el índice a partir del genoma de referencia
+bwa index reference.fasta
+#Se crearán estos archivos, que son la database del BWA
+reference.fasta.amb  reference.fasta.ann  reference.fasta.bwt  reference.fasta.pac  reference.fasta.sa
+#Luego se hace el mapeo, ojo que solo usará los PAIRED reads y no los unpaired, -t controla los procesadores, el proceso tomó 5 minutos el archivo de salida será un bam 
+bwa mem -t 6 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -Sb -F 4  > virus.bam
+
+bwa mem -t 7 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -q 10 -F 1284 -f 0x02 -b > virus2.bam 
+samtools sort virus2.bam -o virus2.sorted.bam 
+
+Le estamos dando un parámetro mínimo de calidad y que borre los no mapeados o mal mapeados y que se quede con los mapeados PAIRED
+```
+Para saber más sobre los `FLAGS` de BWA chequear
+https://broadinstitute.github.io/picard/explain-flags.html
+
+### NO usar Bowtie2
 Luego, usa bowtie2 para crear un index a partir de la secuencia fasta. El index se llamara **virus**
 ```
 bowtie2-build -f file.fasta dbname
 bowtie2-build -f wuhan_NC_045512.fa virus
 ```
 
-Use como informacion esta [pagina](http://www.metagenomics.wiki/tools/bowtie2) y esta [otra](https://www.protocols.io/view/week-6-mapping-with-bowtie2-g5zby76)
+Use como información esta [pagina](http://www.metagenomics.wiki/tools/bowtie2) y esta [otra](https://www.protocols.io/view/week-6-mapping-with-bowtie2-g5zby76)
 
 ```
 bowtie2 -x ../reference/virus -1 out_forward_PE.fq.gz -2 out_reverse_PE.fq.gz -U out_forward_unPE.fq.gz,out_reverse_unPE.fq.gz -S ./virus.sam --no-unal -p 7
@@ -96,19 +115,21 @@ Obtuve estos resultados
 0.63% overall alignment rate 
 ```
 
+### samtools no usado
 Usa samtools para
 1. Tranformar el archivo sam a bam
 2. Ordenar el archivo bam
 3. Crear un indice a partir de la secuencia de referencia
 4. Indexar el archivo bam
 ```
+mv aln-pe.sam virus.sam
 samtools view -bS virus.sam > virus.bam 
 samtools sort virus.bam -o virus.sorted.bam
 samtools faidx virus.fa
 samtools index virus.sorted.bam
 ``` 
 
-Con samtools tambien se puede crear un archivo *fastq* con la informacion de los reads pareados que si mapearon y los reads no pareados que si mapearon al genoma de referencia
+Con samtools también se puede crear un archivo *fastq* con la información de los reads pareados que sí mapearon y los reads no pareados que si mapearon al genoma de referencia
 ```
 samtools fastq -0 /dev/null -s single.fq -N virus.bam > paired.fq 
 ```
@@ -120,6 +141,7 @@ samtools/bin/samtools fastq -1 paired1.fq -2 paired2.fq -0 /dev/null -s /dev/nul
 [M::bam2fq_mainloop] processed 23144 reads
 ````
 
+## SPAdes - Ensamblaje _de-novo_
 Usa SPAdes para ensamblar el genoma
 Necesitaras los archivos paired y unpaired
 ```
