@@ -72,15 +72,43 @@ bwa index reference.fasta
 #Se crearán estos archivos, que son la database del BWA
 reference.fasta.amb  reference.fasta.ann  reference.fasta.bwt  reference.fasta.pac  reference.fasta.sa
 #Luego se hace el mapeo, ojo que solo usará los PAIRED reads y no los unpaired, -t controla los procesadores, el proceso tomó 5 minutos el archivo de salida será un bam 
+#Este es un intento inicial, pero no lo usaré porque crea un archivo con los reads mapeados como con los no mapeados así que es demasiado pesado
 bwa mem -t 6 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -Sb -F 4  > virus.bam
 
+#Este es el comando a usar, -t controla los procesadores. Le estamos dando un parámetro mínimo de calidad y que borre los no mapeados o mal mapeados y que se quede con los mapeados PAIRED.
 bwa mem -t 7 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -q 10 -F 1284 -f 0x02 -b > virus2.bam 
+#Ordenar el archivo de salida (sort)
 samtools sort virus2.bam -o virus2.sorted.bam 
-
-Le estamos dando un parámetro mínimo de calidad y que borre los no mapeados o mal mapeados y que se quede con los mapeados PAIRED
 ```
 Para saber más sobre los `FLAGS` de BWA chequear
 https://broadinstitute.github.io/picard/explain-flags.html
+
+Con samtools también se puede crear un archivo *fastq* con la información de los reads pareados que sí mapearon y los reads no pareados que si mapearon al genoma de referencia
+```
+samtools fastq -0 /dev/null -s single.fq -N virus.bam > paired.fq 
+```
+Si necesitas crear archivos separados por cada paired-end entonces usa este comando, no generará los no pareados
+``` 
+samtools/bin/samtools fastq -1 paired1.fq -2 paired2.fq -0 /dev/null -s /dev/null -n virus.sorted.bam
+[M::bam2fq_mainloop] discarded 16454 singletons
+[M::bam2fq_mainloop] processed 23144 reads
+````
+
+## SPAdes - Ensamblaje _de-novo_
+Usa SPAdes para ensamblar el genoma
+Necesitaras los archivos paired y unpaired
+```
+python3.6 spades.py --12 ../../SRR11508492/reference/paired.fq -s ../../SRR11508492/reference/single.fq -o ../../assembly -t 8
+
+#Version mejorada
+python3.6 ../SPAdes-3.14.1/bin/spades.py --only-assembler --careful --12 ./SRR11508492/mejorado/paired.fq -s ./SRR11508492/mejorado/single.fq -o ./assembly4 -t 8
+```
+
+Usando MEGAHIT para ensamblar el genoma a partir de los reads mapeados
+```
+python3.6 ~/MEGAHIT-1.2.9-Linux-x86_64-static/bin/megahit --12 ./SRR11508492/mejorado/paired.fq -r ./SRR11508492/mejorado/single.fq -o ./assembly6 -t 8
+```
+
 
 ### NO usar Bowtie2
 Luego, usa bowtie2 para crear un index a partir de la secuencia fasta. El index se llamara **virus**
@@ -129,30 +157,7 @@ samtools faidx virus.fa
 samtools index virus.sorted.bam
 ``` 
 
-Con samtools también se puede crear un archivo *fastq* con la información de los reads pareados que sí mapearon y los reads no pareados que si mapearon al genoma de referencia
-```
-samtools fastq -0 /dev/null -s single.fq -N virus.bam > paired.fq 
-```
 
-Si necesitas crear archivos separados por cada paired-end entonces usa este comando, no generara los no pareados
-``` 
-samtools/bin/samtools fastq -1 paired1.fq -2 paired2.fq -0 /dev/null -s /dev/null -n virus.sorted.bam
-[M::bam2fq_mainloop] discarded 16454 singletons
-[M::bam2fq_mainloop] processed 23144 reads
-````
 
-## SPAdes - Ensamblaje _de-novo_
-Usa SPAdes para ensamblar el genoma
-Necesitaras los archivos paired y unpaired
-```
-python3.6 spades.py --12 ../../SRR11508492/reference/paired.fq -s ../../SRR11508492/reference/single.fq -o ../../assembly -t 8
 
-#Version mejorada
-python3.6 ../SPAdes-3.14.1/bin/spades.py --only-assembler --careful --12 ./SRR11508492/mejorado/paired.fq -s ./SRR11508492/mejorado/single.fq -o ./assembly4 -t 8
-```
-
-Usando MEGAHIT para ensamblar el genoma a partir de los reads mapeados
-```
-python3.6 ~/MEGAHIT-1.2.9-Linux-x86_64-static/bin/megahit --12 ./SRR11508492/mejorado/paired.fq -r ./SRR11508492/mejorado/single.fq -o ./assembly6 -t 8
-```
 
