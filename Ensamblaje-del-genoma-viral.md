@@ -76,14 +76,16 @@ reference.fasta.amb  reference.fasta.ann  reference.fasta.bwt  reference.fasta.p
 bwa mem -t 6 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -Sb -F 4  > virus.bam
 
 #Este es el comando a usar, -t controla los procesadores. Le estamos dando un parámetro mínimo de calidad y que borre los no mapeados o mal mapeados y que se quede con los mapeados PAIRED.
-bwa mem -t 7 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -q 10 -F 1284 -f 0x02 -b > virus2.bam 
+bwa mem -t 8 reference.fasta ../mejorado/out_forward_PE.fq.gz ../mejorado/out_reverse_PE.fq.gz | samtools view -q 10 -F 1284 -f 0x02 -b > virus.bam 
 #Ordenar el archivo de salida (sort)
-samtools sort virus2.bam -o virus2.sorted.bam 
+samtools sort virus.bam -o virus.sorted.bam 
+#Los reads mapeados pueden ser exportados como FASTA para ser usados por otro programa
+samtools view virus2.sorted.bam | cut -f1,10 | sed 's/^/>/' | sed 's/\t/\n/' > virus.fasta
 ```
 Para saber más sobre los `FLAGS` de BWA chequear
 https://broadinstitute.github.io/picard/explain-flags.html
 
-Con samtools también se puede crear un archivo *fastq* con la información de los reads pareados que sí mapearon y los reads no pareados que si mapearon al genoma de referencia
+Con samtools también se puede crear un archivo *fastq* con la información de los reads pareados que sí mapearon al genoma de referencia
 ```
 samtools fastq -0 /dev/null -s single.fq -N virus.bam > paired.fq 
 ```
@@ -101,13 +103,28 @@ Necesitaras los archivos paired y unpaired
 python3.6 spades.py --12 ../../SRR11508492/reference/paired.fq -s ../../SRR11508492/reference/single.fq -o ../../assembly -t 8
 
 #Version mejorada
-python3.6 ../SPAdes-3.14.1/bin/spades.py --only-assembler --careful --12 ./SRR11508492/mejorado/paired.fq -s ./SRR11508492/mejorado/single.fq -o ./assembly4 -t 8
+python3.6 ../SPAdes-3.14.1/bin/spades.py --isolare --12 ./SRR11508492/mejorado/paired.fq -s ./SRR11508492/mejorado/single.fq -o ./assembly -t 8
 ```
 
-Usando MEGAHIT para ensamblar el genoma a partir de los reads mapeados
+También se puede usar MEGAHIT para ensamblar el genoma a partir de los reads mapeados
 ```
-python3.6 ~/MEGAHIT-1.2.9-Linux-x86_64-static/bin/megahit --12 ./SRR11508492/mejorado/paired.fq -r ./SRR11508492/mejorado/single.fq -o ./assembly6 -t 8
+python3.6 ~/MEGAHIT-1.2.9-Linux-x86_64-static/bin/megahit --12 ./SRR11508492/mejorado/paired.fq -r ./SRR11508492/mejorado/single.fq -o ./assembly2 -t 8
+
+a mí me funcionó este comando, recordar dónde están sus carpetas
+python3.6 ../../../MEGAHIT-1.2.9-Linux-x86_64-static/bin/megahit --12 paired.fq -r single.fq -o ./assembly_megahit -t 8 
 ```
+
+### QUAST
+Para evaluar el assembly se usa este programa, se necesita la secuencia de referencia y el contig/scaffold. 
+```
+python3.6 /home/quipu/quast-5.0.2/quast.py scaffolds.fasta -r ../reference.fasta
+```
+Comparando el ensamblaje de SPAdes
+![image](https://user-images.githubusercontent.com/65085733/89112379-77fb6a80-d427-11ea-9cc6-2fe1b964572c.png)
+
+
+con el de MEGAHIT
+![image](https://user-images.githubusercontent.com/65085733/89112366-5601e800-d427-11ea-8a65-bebc7e6680ae.png)
 
 
 ### NO usar Bowtie2
