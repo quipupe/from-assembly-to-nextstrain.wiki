@@ -121,7 +121,7 @@ python3.6 /home/quipu/quast-5.0.2/quast.py scaffolds.fasta -r ../reference.fasta
 ```
 Comparando el ensamblaje de SPAdes
 
-<img src="https://user-images.githubusercontent.com/65085733/89112379-77fb6a80-d427-11ea-9cc6-2fe1b964572c.png" width="300" height="400">
+<img src="https://user-images.githubusercontent.com/65085733/89112379-77fb6a80-d427-11ea-9cc6-2fe1b964572c.png" width="250" height="400">
 
 con el de MEGAHIT
 
