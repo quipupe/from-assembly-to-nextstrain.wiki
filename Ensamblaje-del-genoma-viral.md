@@ -120,10 +120,12 @@ Para evaluar el assembly se usa este programa, se necesita la secuencia de refer
 python3.6 /home/quipu/quast-5.0.2/quast.py scaffolds.fasta -r ../reference.fasta
 ```
 Comparando el ensamblaje de SPAdes
-<img src="https://user-images.githubusercontent.com/65085733/89112379-77fb6a80-d427-11ea-9cc6-2fe1b964572c.png" width="400" height="400">
+
+<img src="https://user-images.githubusercontent.com/65085733/89112379-77fb6a80-d427-11ea-9cc6-2fe1b964572c.png" width="300" height="400">
 
 con el de MEGAHIT
-<img src="https://user-images.githubusercontent.com/65085733/89112366-5601e800-d427-11ea-8a65-bebc7e6680ae.png" width="400" height="400">
+
+<img src="https://user-images.githubusercontent.com/65085733/89112366-5601e800-d427-11ea-8a65-bebc7e6680ae.png" width="300" height="400">
 
 ### NO usar Bowtie2
 Luego, usa bowtie2 para crear un index a partir de la secuencia fasta. El index se llamara **virus**
