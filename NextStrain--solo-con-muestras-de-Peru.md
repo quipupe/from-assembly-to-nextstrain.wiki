@@ -1,20 +1,19 @@
-Descargar las secuencias en formato fasta desde GISAID https://www.epicov.org/epi3/ Necesitarás crear un usuario la primera vez. También descarga la metadata en formato ``tsv``
+Para obtener tanto las secuencias de este tutorial como los metadatos, descargar los archivos de este link 
+https://drive.google.com/drive/folders/1J5uqcreJo3vgPB4X-fZOhZAGH3kXI2od?usp=sharing
 
-Las secuencias tienen este formato ``>hCoV-19/Peru/010/2020|EPI_ISL_415787|2020-03-10`` y lo preferible sería cambiarlo a un nombre más sencillo para ello usaré expresiones regulares en Notepad++ ``\|.*`` borrará todo después de ``|`` y luego eliminar ``hCoV-19``
+Otra forma de descargar los datos actualizados es usar la base de datos GISAID. https://www.epicov.org/epi3/ Necesitarás crear un usuario la primera vez. También descarga la metadata en formato ``tsv``
+
+Las secuencias originales tienen este formato ``>hCoV-19/Peru/010/2020|EPI_ISL_415787|2020-03-10`` y lo preferible sería cambiarlo a un nombre más sencillo para ello usaré expresiones regulares en Notepad++ ``\|.*`` borrará todo después de ``|`` y luego eliminar ``hCoV-19``
 
 A la metadata es mejor ponerle los nombres de las variables en minúsculas 
 
 ``strain	 virus	accession	date	location	country	city	 host	gender	age	status	passage	specimen	lineage	clade`` 
 
-luego de esto guardar el archivo como ``metadata.tsv`` y eliminar ``hCoV-19/`` de los nombres en ``strain`` debe quedar así
+estos cambios ya fueron realizados en el archivo ``metadata.tsv``
 
 ![image](https://user-images.githubusercontent.com/65085733/87787243-eb369700-c800-11ea-99ed-fc7db3dfbfd2.png)
 
-Copiar los archivos a la carpeta desde donde se correrá ``auspice``
-```
-cp /mnt/c/Users/pipor/Desktop/covid/gisaid/sequences.fasta ./
-cp /mnt/c/Users/pipor/Desktop/covid/gisaid/metadata.tsv ./
-```
+Copiar los archivos ``metadata.tsv`` y ``sequences.fasta`` a una carpeta nueva, llamada ```data`` desde donde se correrá ``auspice``.
 
 ### Filtrar las secuencias
 ```
