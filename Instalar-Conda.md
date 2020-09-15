@@ -9,11 +9,14 @@ bash Miniconda3-latest-Linux-x86_64.sh
 #verificar primero en qué carpeta se encuentra el instalador
 ```
 
-Terminado el proceso de instalación, podremos entrar al entorno de conda cerrando la terminal y abriendo uno nuevo, o también con el siguiente comando.
+Terminado el proceso de instalación, podremos entrar al entorno de conda cerrando la terminal y abriendo uno nuevo, o también con el siguiente comando:
+
 ``conda activate``
 
 Para saber si estamos en el entorno de conda, podremos ver que nuestra línea de comando empieza con
+
 ``(base) user@ubuntu: $``
 
 Para salir del entorno conda se usa el siguiente comando:
+
 ``conda deactivate``
