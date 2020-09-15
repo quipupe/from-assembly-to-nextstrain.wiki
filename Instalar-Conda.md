@@ -22,7 +22,8 @@ Para salir del entorno conda se usa el siguiente comando:
 ``conda deactivate``
 
 
-##Instalación de Augur y Auspice
+## Instalación de Augur y Auspice
+
 Usando conda, crearemos un ambiente llamado “nextstrain”, en donde se instalarán todas las dependencias de Augur y Auspice, para el cual colocaremos los siguientes comandos:
 
 ```
