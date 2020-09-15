@@ -5,11 +5,11 @@ Welcome to the virus_assembly wiki!
 **SRA Toolkit**
 ```
 wget "ftp://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/current/sratoolkit.current-centos_linux64.tar.gz"
-#Unzip the file
+#Descomprimir el archivo
 tar -xzf sratoolkit.current-centos_linux64.tar.gz
-#Configure SRA Toolkit
+#Configurar el SRA Toolkit
 ./vdb-config -i
-#Test download
+#Testear que todo funcione
 ./fastq-dump -X 5 -Z SRR390728
 ```
 Obtener los arvhivos fastq utilizando `fastq-dump`.
@@ -21,8 +21,13 @@ fastq-dump2.10.5 --split-e --skip-technical --gzip --read-filter pass --dumpbase
 ```
 
 **Java**
-Descargar [java](https://linuxize.com/post/install-java-on-ubuntu-18-04/) en Ubuntu
+Verificar la versión de java
 ```
+java --version
+#Si no tienes instalado el java te saldrá un mensaje como este: 
+#Command 'java' not found, but can be installed with: 
+
+#Instalar el java
 sudo apt update #quizas no es necesario
 sudo apt install default-jdk
 #Verify the installation
@@ -38,7 +43,10 @@ make install
 ```
 `prefix=` instala el programa en un directorio local 
 
+**Bowtie2**
+
 **SPAdes**
+No será utilizado pero es otro ensamblador de genomas
 ```
 wget http://cab.spbu.ru/files/release3.14.1/SPAdes-3.14.1.tar.gz
 tar -xzf SPAdes-3.14.1.tar.gz
@@ -48,6 +56,7 @@ spades.py --pe1-1 ../share/spades/test_dataset/ecoli_1K_1.fq.gz --pe1-2 ../share
 ```
 
 **BWA**
+No será utilizado pero será otro ensamblador de genomas
 ```
 git clone https://github.com/lh3/bwa.git 
 cd bwa; make 
@@ -55,4 +64,6 @@ cd bwa; make
 o descargarlo desde 
 http://bio-bwa.sourceforge.net/ y descomprimirlo
 ```
-En general, los programas estarán en una carpeta para saber dónde están los ejecutables, escribir `pwd`  esa dirección, por ejemplo para mí normalmente es `/home/quipu/carpeta_del_programa` debe ser copiada luego abrir el archivo **bashrc** usando `nano ~/.bashrc` y al final del archivo colocar este código `export PATH=$PATH:/home/quipu/bwa-0.7.17` que le dice a Linux donde está (PATH) la carpeta desde donde se ejecutará el programa. Cada vez que se instale un programa nuevo se debería agregarlo al PATH. Finalmente para que pueda ser usado desde cualquier lugar, se ejecuta `source ~/.bashrc` 
+
+##Nota importante
+En general, los programas estarán en una carpeta donde están los ejecutables, escribir `pwd`  esa dirección, por ejemplo para mí normalmente es `/home/quipu/carpeta_del_programa` debe ser copiada luego abrir el archivo **bashrc** usando `nano ~/.bashrc` y al final del archivo colocar este código `export PATH=$PATH:/home/quipu/bwa-0.7.17` que le dice a Linux donde está (PATH) la carpeta desde donde se ejecutará el programa. Cada vez que se instale un programa nuevo se debería agregarlo al PATH. Finalmente para que pueda ser usado desde cualquier lugar, se ejecuta `source ~/.bashrc` 
