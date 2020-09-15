@@ -46,6 +46,7 @@ make install
 **Bowtie2**
 
 **SPAdes**
+
 No será utilizado pero es otro ensamblador de genomas
 ```
 wget http://cab.spbu.ru/files/release3.14.1/SPAdes-3.14.1.tar.gz
@@ -56,7 +57,8 @@ spades.py --pe1-1 ../share/spades/test_dataset/ecoli_1K_1.fq.gz --pe1-2 ../share
 ```
 
 **BWA**
-No será utilizado pero será otro ensamblador de genomas
+
+No será utilizado pero es otro ensamblador de genomas
 ```
 git clone https://github.com/lh3/bwa.git 
 cd bwa; make 
